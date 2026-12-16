@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Student Marks Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #17243b;
+      background: #f4f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: #f4f7fb;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #526b9a;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      letter-spacing: -0.04em;
+    }
+
+    .intro {
+      margin: 10px 0 28px;
+      color: #64728a;
+      line-height: 1.6;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card,
+    .report {
+      border: 1px solid #e3e9f2;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 4px 18px rgb(26 49 83 / 4%);
+    }
+
+    .summary-card {
+      padding: 20px 22px;
+    }
+
+    .summary-label {
+      display: block;
+      margin-bottom: 9px;
+      color: #697891;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .summary-value {
+      color: #1d3764;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .report {
+      overflow: hidden;
+    }
+
+    .report-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 22px;
+      border-bottom: 1px solid #e9edf4;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .report-note {
+      color: #78869c;
+      font-size: 0.82rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafd;
+      color: #61708a;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    td {
+      border-top: 1px solid #edf1f6;
+      color: #3b4960;
+    }
+
+    tbody tr:hover {
+      background: #f8fafd;
+    }
+
+    .student-name {
+      color: #1e2d46;
+      font-weight: 600;
+    }
+
+    .student-id {
+      color: #73819a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .numeric {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .average {
+      color: #244b87;
+      font-weight: 700;
+    }
+
+    .page-footer {
+      margin-top: 16px;
+      color: #78869c;
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+        padding: 30px 0;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .summary-card {
+        padding: 16px 18px;
+      }
+
+      .summary-value {
+        font-size: 1.5rem;
+      }
+
+      .report-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      th,
+      td {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">Academic performance</p>
+      <h1>Student marks report</h1>
+      <p class="intro">A clear overview of subject marks, totals, and individual averages.</p>
+    </header>
+
+    <section class="summary" aria-label="Class summary">
+      <article class="summary-card">
+        <span class="summary-label">Students</span>
+        <strong class="summary-value" id="student-count">—</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Class average</span>
+        <strong class="summary-value" id="class-average">—</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Highest average</span>
+        <strong class="summary-value" id="highest-average">—</strong>
+      </article>
+    </section>
+
+    <section class="report" aria-labelledby="report-title">
+      <div class="report-heading">
+        <h2 id="report-title">Marks by student</h2>
+        <span class="report-note">Scores are out of 100 per subject</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Student ID</th>
+              <th scope="col">Student name</th>
+              <th scope="col">Maths</th>
+              <th scope="col">Science</th>
+              <th scope="col">English</th>
+              <th scope="col">Computer science</th>
+              <th scope="col">Total / 400</th>
+              <th scope="col">Average / 100</th>
+              <th scope="col">Percentage</th>
+            </tr>
+          </thead>
+          <tbody id="marks-table"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="page-footer">Average is calculated across the four subjects.</footer>
+  </main>
+
+  <script>
+    const subjects = ["Maths", "Science", "English", "Computer Science"];
+    const students = [
+      { id: "S001", name: "Aarav Sharma", marks: [88, 92, 85, 90] },
+      { id: "S002", name: "Diya Patel", marks: [79, 84, 91, 87] },
+      { id: "S003", name: "Rohan Kumar", marks: [92, 89, 78, 94] },
+      { id: "S004", name: "Ananya Reddy", marks: [85, 90, 88, 92] },
+      { id: "S005", name: "Vikram Singh", marks: [74, 81, 83, 78] },
+      { id: "S006", name: "Sneha Iyer", marks: [95, 93, 90, 96] },
+      { id: "S007", name: "Arjun Mehta", marks: [82, 76, 79, 85] },
+      { id: "S008", name: "Priya Das", marks: [87, 88, 92, 89] },
+      { id: "S009", name: "Karan Joshi", marks: [68, 72, 75, 70] },
+      { id: "S010", name: "Meera Nair", marks: [91, 94, 89, 93] }
+    ];
+
+    const formatMark = (mark) => mark.toFixed(2);
+    const tableBody = document.getElementById("marks-table");
+
+    students.forEach((student) => {
+      const total = student.marks.reduce((sum, mark) => sum + mark, 0);
+      const average = total / subjects.length;
+      const row = document.createElement("tr");
+      const values = [
+        { value: student.id, className: "student-id" },
+        { value: student.name, className: "student-name" },
+        ...student.marks.map((mark) => ({ value: mark, className: "numeric" })),
+        { value: total, className: "numeric" },
+        { value: formatMark(average), className: "numeric average" },
+        { value: `${formatMark(average)}%`, className: "numeric" }
+      ];
+
+      values.forEach(({ value, className }) => {
+        const cell = document.createElement("td");
+        cell.className = className;
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      tableBody.appendChild(row);
+    });
+
+    const averages = students.map((student) =>
+      student.marks.reduce((sum, mark) => sum + mark, 0) / subjects.length
+    );
+    const classAverage = averages.reduce((sum, average) => sum + average, 0) / averages.length;
+
+    document.getElementById("student-count").textContent = students.length;
+    document.getElementById("class-average").textContent = `${formatMark(classAverage)}%`;
+    document.getElementById("highest-average").textContent = `${formatMark(Math.max(...averages))}%`;
+  </script>
+</body>
+</html>
