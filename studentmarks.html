@@ -212,15 +212,15 @@
     <section class="summary" aria-label="Class summary">
       <article class="summary-card">
         <span class="summary-label">Students</span>
-        <strong class="summary-value" id="student-count">—</strong>
+        <strong class="summary-value">10</strong>
       </article>
       <article class="summary-card">
         <span class="summary-label">Class average</span>
-        <strong class="summary-value" id="class-average">—</strong>
+        <strong class="summary-value">85.60%</strong>
       </article>
       <article class="summary-card">
         <span class="summary-label">Highest average</span>
-        <strong class="summary-value" id="highest-average">—</strong>
+        <strong class="summary-value">93.50%</strong>
       </article>
     </section>
 
@@ -244,62 +244,23 @@
               <th scope="col">Percentage</th>
             </tr>
           </thead>
-          <tbody id="marks-table"></tbody>
+          <tbody>
+            <tr><td class="student-id">S001</td><td class="student-name">Aarav Sharma</td><td class="numeric">88</td><td class="numeric">92</td><td class="numeric">85</td><td class="numeric">90</td><td class="numeric">355</td><td class="numeric average">88.75</td><td class="numeric">88.75%</td></tr>
+            <tr><td class="student-id">S002</td><td class="student-name">Diya Patel</td><td class="numeric">79</td><td class="numeric">84</td><td class="numeric">91</td><td class="numeric">87</td><td class="numeric">341</td><td class="numeric average">85.25</td><td class="numeric">85.25%</td></tr>
+            <tr><td class="student-id">S003</td><td class="student-name">Rohan Kumar</td><td class="numeric">92</td><td class="numeric">89</td><td class="numeric">78</td><td class="numeric">94</td><td class="numeric">353</td><td class="numeric average">88.25</td><td class="numeric">88.25%</td></tr>
+            <tr><td class="student-id">S004</td><td class="student-name">Ananya Reddy</td><td class="numeric">85</td><td class="numeric">90</td><td class="numeric">88</td><td class="numeric">92</td><td class="numeric">355</td><td class="numeric average">88.75</td><td class="numeric">88.75%</td></tr>
+            <tr><td class="student-id">S005</td><td class="student-name">Vikram Singh</td><td class="numeric">74</td><td class="numeric">81</td><td class="numeric">83</td><td class="numeric">78</td><td class="numeric">316</td><td class="numeric average">79.00</td><td class="numeric">79.00%</td></tr>
+            <tr><td class="student-id">S006</td><td class="student-name">Sneha Iyer</td><td class="numeric">95</td><td class="numeric">93</td><td class="numeric">90</td><td class="numeric">96</td><td class="numeric">374</td><td class="numeric average">93.50</td><td class="numeric">93.50%</td></tr>
+            <tr><td class="student-id">S007</td><td class="student-name">Arjun Mehta</td><td class="numeric">82</td><td class="numeric">76</td><td class="numeric">79</td><td class="numeric">85</td><td class="numeric">322</td><td class="numeric average">80.50</td><td class="numeric">80.50%</td></tr>
+            <tr><td class="student-id">S008</td><td class="student-name">Priya Das</td><td class="numeric">87</td><td class="numeric">88</td><td class="numeric">92</td><td class="numeric">89</td><td class="numeric">356</td><td class="numeric average">89.00</td><td class="numeric">89.00%</td></tr>
+            <tr><td class="student-id">S009</td><td class="student-name">Karan Joshi</td><td class="numeric">68</td><td class="numeric">72</td><td class="numeric">75</td><td class="numeric">70</td><td class="numeric">285</td><td class="numeric average">71.25</td><td class="numeric">71.25%</td></tr>
+            <tr><td class="student-id">S010</td><td class="student-name">Meera Nair</td><td class="numeric">91</td><td class="numeric">94</td><td class="numeric">89</td><td class="numeric">93</td><td class="numeric">367</td><td class="numeric average">91.75</td><td class="numeric">91.75%</td></tr>
+          </tbody>
         </table>
       </div>
     </section>
     <footer class="page-footer">Average is calculated across the four subjects.</footer>
   </main>
 
-  <script>
-    const subjects = ["Maths", "Science", "English", "Computer Science"];
-    const students = [
-      { id: "S001", name: "Aarav Sharma", marks: [88, 92, 85, 90] },
-      { id: "S002", name: "Diya Patel", marks: [79, 84, 91, 87] },
-      { id: "S003", name: "Rohan Kumar", marks: [92, 89, 78, 94] },
-      { id: "S004", name: "Ananya Reddy", marks: [85, 90, 88, 92] },
-      { id: "S005", name: "Vikram Singh", marks: [74, 81, 83, 78] },
-      { id: "S006", name: "Sneha Iyer", marks: [95, 93, 90, 96] },
-      { id: "S007", name: "Arjun Mehta", marks: [82, 76, 79, 85] },
-      { id: "S008", name: "Priya Das", marks: [87, 88, 92, 89] },
-      { id: "S009", name: "Karan Joshi", marks: [68, 72, 75, 70] },
-      { id: "S010", name: "Meera Nair", marks: [91, 94, 89, 93] }
-    ];
-
-    const formatMark = (mark) => mark.toFixed(2);
-    const tableBody = document.getElementById("marks-table");
-
-    students.forEach((student) => {
-      const total = student.marks.reduce((sum, mark) => sum + mark, 0);
-      const average = total / subjects.length;
-      const row = document.createElement("tr");
-      const values = [
-        { value: student.id, className: "student-id" },
-        { value: student.name, className: "student-name" },
-        ...student.marks.map((mark) => ({ value: mark, className: "numeric" })),
-        { value: total, className: "numeric" },
-        { value: formatMark(average), className: "numeric average" },
-        { value: `${formatMark(average)}%`, className: "numeric" }
-      ];
-
-      values.forEach(({ value, className }) => {
-        const cell = document.createElement("td");
-        cell.className = className;
-        cell.textContent = value;
-        row.appendChild(cell);
-      });
-
-      tableBody.appendChild(row);
-    });
-
-    const averages = students.map((student) =>
-      student.marks.reduce((sum, mark) => sum + mark, 0) / subjects.length
-    );
-    const classAverage = averages.reduce((sum, average) => sum + average, 0) / averages.length;
-
-    document.getElementById("student-count").textContent = students.length;
-    document.getElementById("class-average").textContent = `${formatMark(classAverage)}%`;
-    document.getElementById("highest-average").textContent = `${formatMark(Math.max(...averages))}%`;
-  </script>
 </body>
 </html>
